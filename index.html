@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026 — The Journey: Interactive Annual Infographic.">
+  <title>2026 — The Journey | Infographic</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/timeline.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="infographic-header">
+    <h1 class="infographic-title">
+      <span class="title-strong">2026</span>
+      <span class="title-light">THE JOURNEY</span>
+    </h1>
+    <p class="infographic-subtitle">Our Year in Projects &amp; Achievements</p>
+    <div class="header-dots" aria-hidden="true">
+      <span style="background:#5B6470"></span>
+      <span style="background:#2F80ED"></span>
+      <span style="background:#2EA096"></span>
+      <span style="background:#95C11F"></span>
+      <span style="background:#F27D16"></span>
+      <span style="background:#E03E73"></span>
+    </div>
+    <div id="quick-links-bar" class="quick-links-bar" hidden aria-label="Connected Dashboards and Links"></div>
+  </header>
+
+  <main class="infographic-stage" aria-label="2026 Annual Infographic">
+    <div id="infographic-board" class="infographic-board">
+      <!-- SVG Connector Layer (Desktop) -->
+      <svg id="connectors-svg" class="connectors-svg" aria-hidden="true"></svg>
+
+      <!-- Left Column: 01 - 04 -->
+      <div id="col-left" class="pill-column pill-column--left"></div>
+
+      <!-- Center Hub -->
+      <section class="center-hub-wrap" aria-live="polite">
+        <div class="center-hub" id="center-hub">
+          <div class="hub-default" id="hub-default">
+            <h2 class="hub-title">
+              <span class="hub-title-strong">2026</span>
+              <span class="hub-title-light">JOURNEY</span>
+            </h2>
+            <p class="hub-desc">
+              January &mdash; December 2026. Click any milestone node (01&ndash;08) to inspect full project details and outcomes.
+            </p>
+          </div>
+
+          <div class="hub-detail" id="hub-detail" hidden>
+            <div class="hub-detail-top">
+              <span class="hub-detail-badge" id="hub-date">March 2026</span>
+              <button type="button" class="hub-reset-btn" id="hub-reset-btn">&larr; Overview</button>
+            </div>
+            <h2 class="hub-detail-title" id="hub-detail-title"></h2>
+            <p class="hub-detail-desc" id="hub-detail-desc"></p>
+            <div class="hub-links" id="hub-links" hidden></div>
+            <ul class="hub-detail-list" id="hub-detail-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Column: 05 - 08 -->
+      <div id="col-right" class="pill-column pill-column--right"></div>
+    </div>
+  </main>
+
+  <!-- Compact Month Navigation -->
+  <nav class="month-nav" aria-label="Jump to month">
+    <div class="month-nav-list" id="month-nav-list"></div>
+  </nav>
+
+  <script src="js/timeline-data.js"></script>
+  <script src="js/timeline.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

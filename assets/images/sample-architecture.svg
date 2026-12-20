@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" fill="#F5F6F8"/>
+  <rect x="32" y="32" width="736" height="356" rx="8" fill="#FFFFFF" stroke="#E2E6EC"/>
+  <text x="56" y="72" font-family="sans-serif" font-size="13" font-weight="700" fill="#2878C8" letter-spacing="2">SAMPLE VISUAL · SYSTEM ARCHITECTURE</text>
+  <rect x="60" y="110" width="180" height="86" rx="6" fill="#F5F6F8" stroke="#CBD2DC"/>
+  <text x="150" y="148" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#172638">Data Schema</text>
+  <text x="150" y="170" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6E7785">timeline-data.js</text>
+  <path d="M240 153 H308" stroke="#777D85" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <rect x="310" y="110" width="180" height="86" rx="6" fill="#172638"/>
+  <text x="400" y="148" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Core Engine</text>
+  <text x="400" y="170" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#CBD2DC">SVG Path Renderer</text>
+  <path d="M490 153 H558" stroke="#777D85" stroke-width="2.5" stroke-dasharray="5 5"/>
+  <rect x="560" y="110" width="180" height="86" rx="6" fill="#F5F6F8" stroke="#CBD2DC"/>
+  <text x="650" y="148" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#172638">Interactive UI</text>
+  <text x="650" y="170" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#6E7785">Chapters &amp; Summary</text>
+  <rect x="60" y="238" width="680" height="114" rx="6" fill="#F5F6F8" stroke="#E2E6EC"/>
+  <path d="M96 310 C190 310, 210 265, 310 265 C410 265, 430 322, 530 322 C610 322, 650 280, 704 280" stroke="#777D85" stroke-width="18" stroke-linecap="round"/>
+  <path d="M96 310 C190 310, 210 265, 310 265 C410 265, 430 322, 530 322 C610 322, 650 280, 704 280" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="7 7" stroke-linecap="round"/>
+  <circle cx="310" cy="265" r="9" fill="#2878C8" stroke="#FFFFFF" stroke-width="2.5"/>
+  <circle cx="530" cy="322" r="9" fill="#0D9488" stroke="#FFFFFF" stroke-width="2.5"/>
+</svg>

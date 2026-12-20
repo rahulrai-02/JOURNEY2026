@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <rect width="800" height="420" fill="#F5F6F8"/>
+  <rect x="32" y="32" width="736" height="356" rx="8" fill="#FFFFFF" stroke="#E2E6EC"/>
+  <text x="56" y="72" font-family="sans-serif" font-size="13" font-weight="700" fill="#0D9488" letter-spacing="2">SAMPLE VISUAL · RESEARCH &amp; METRICS</text>
+  <line x1="72" y1="330" x2="728" y2="330" stroke="#CBD2DC" stroke-width="2"/>
+  <rect x="110" y="220" width="56" height="110" rx="4" fill="#2878C8"/>
+  <rect x="210" y="170" width="56" height="160" rx="4" fill="#0D9488"/>
+  <rect x="310" y="195" width="56" height="135" rx="4" fill="#D97706"/>
+  <rect x="410" y="130" width="56" height="200" rx="4" fill="#7C3AED"/>
+  <rect x="510" y="155" width="56" height="175" rx="4" fill="#15803D"/>
+  <rect x="610" y="115" width="56" height="215" rx="4" fill="#CA8A04"/>
+  <path d="M138 205 L238 155 L338 178 L438 115 L538 140 L638 98" stroke="#172638" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="138" cy="205" r="5" fill="#172638"/>
+  <circle cx="238" cy="155" r="5" fill="#172638"/>
+  <circle cx="338" cy="178" r="5" fill="#172638"/>
+  <circle cx="438" cy="115" r="5" fill="#172638"/>
+  <circle cx="538" cy="140" r="5" fill="#172638"/>
+  <circle cx="638" cy="98" r="5" fill="#172638"/>
+</svg>
