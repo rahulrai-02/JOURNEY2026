@@ -46,6 +46,16 @@
   stroke-width: 3.2;
 }
 
+.connector-flow {
+  fill: none;
+  stroke: var(--flow-color, #2F80ED);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.92;
+  animation: connectorSignal 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
 .connector-dot {
   fill: #A6ACB4;
   transition: fill 200ms ease, r 200ms ease;

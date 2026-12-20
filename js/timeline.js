@@ -202,12 +202,29 @@ window.JourneyInfographic = (function () {
           : `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${approachY.toFixed(1)} L ${portX.toFixed(1)} ${approachY.toFixed(1)} L ${portX.toFixed(1)} ${portY.toFixed(1)}`;
 
         const path = createSvgEl("path", { d, class: "connector-path", "data-id": card.dataset.id });
-        const dotStart = createSvgEl("circle", { cx: startX.toFixed(1), cy: startY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id });
-        const dotEnd = createSvgEl("circle", { cx: portX.toFixed(1), cy: portY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id });
+        const flowColor = card.style.getPropertyValue("--pill-color") || "#2F80ED";
+        const flowPath = createSvgEl("path", {
+          d,
+          class: "connector-flow",
+          "data-id": card.dataset.id,
+          style: `--flow-color: ${flowColor};`
+        });
+
+        const dotStart = createSvgEl("circle", { cx: startX.toFixed(1), cy: startY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--flow-color: ${flowColor};` });
+        const dotEnd = createSvgEl("circle", { cx: portX.toFixed(1), cy: portY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--flow-color: ${flowColor};` });
 
         svgEl.appendChild(path);
+        svgEl.appendChild(flowPath);
         svgEl.appendChild(dotStart);
         svgEl.appendChild(dotEnd);
+
+        const len = Math.max(40, Math.round(flowPath.getTotalLength()));
+        const seg = 34;
+        const gap = len + seg;
+        flowPath.style.setProperty("--flow-len", `${gap}`);
+        flowPath.style.strokeDasharray = `${seg} ${gap}`;
+        flowPath.style.strokeDashoffset = `${seg}`;
+        flowPath.style.animationDelay = `${(i * 0.45 + (isLeft ? 0 : 0.22)).toFixed(2)}s`;
       });
     }
 
