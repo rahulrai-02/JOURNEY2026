@@ -35,11 +35,15 @@ window.TIMELINE_DATA = {
       description: "5-day training for 79 faculty across 19 colleges and 14+ districts under DTE Punjab.",
       icon: "chart",
       color: "#EAB308",
-      details: "Conducted a 5-day training programme on Big Data & Data Science at NIELIT Ropar for Government Polytechnic faculty across Punjab, under the FutureSkills PRIME initiative by DTE & Industrial Training, Govt. of Punjab.",
+      details: "Conducted a 5-day training programme on Big Data & Data Science at NIELIT Ropar for Government Polytechnic faculty across Punjab (3 batches, Feb 2026), under FutureSkills PRIME × DTE Punjab—paired with a production Flask 3.x & Python 3.11 analytical dashboard (Dockerized on Hugging Face Spaces).",
       links: [
         {
-          label: "Polytechnic Live Dashboard",
-          url: "https://lnkd.in/gs2TRWff"
+          label: "DTE Polytechnic Live Dashboard",
+          url: "https://nielitropar-dte.hf.space/"
+        },
+        {
+          label: "DTE Dashboard GitHub",
+          url: "https://github.com/lovnishverma/dte_dashboard"
         }
       ],
       highlights: [
@@ -81,16 +85,17 @@ window.TIMELINE_DATA = {
         },
         {
           label: "DASHBOARD",
-          title: "Polytechnic Live Dashboard",
-          description: "District-wise, college-wise & batch-wise analytics.",
+          title: "DTE Polytechnic Live Dashboard",
+          description: "Python 3.11, Flask 3.x & Docker on Hugging Face Spaces.",
           icon: "chart",
-          url: "https://lnkd.in/gs2TRWff"
+          url: "https://nielitropar-dte.hf.space/"
         },
         {
-          label: "TEAM FSP",
-          title: "Team FutureSkills PRIME",
-          description: "Anita Budhiraja, Lovnish Verma, Nikshep, Ravi Kant, Amrinder.",
-          icon: "award"
+          label: "SOURCE CODE",
+          title: "DTE Dashboard GitHub",
+          description: "lovnishverma/dte_dashboard (MIT Licensed).",
+          icon: "award",
+          url: "https://github.com/lovnishverma/dte_dashboard"
         },
         {
           label: "TEAM WBL",
