@@ -234,8 +234,8 @@ window.JourneyInfographic = (function () {
         });
 
         // Shining Star Head riding continuously along the connector path
-        const delaySec = (i * 0.42 + (isLeft ? 0 : 0.21)).toFixed(2);
-        const durSec = "2.6s";
+        const delaySec = (i * 0.55 + (isLeft ? 0 : 0.28)).toFixed(2);
+        const durSec = "3.6s";
 
         const dotStart = createSvgEl("circle", { cx: startX.toFixed(1), cy: startY.toFixed(1), r: "4.5", class: "connector-dot connector-dot--impact", "data-id": card.dataset.id, style: `--line-color: ${flowColor}; animation-delay: ${delaySec}s;` });
         const dotEnd = createSvgEl("circle", { cx: portX.toFixed(1), cy: portY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--line-color: ${flowColor};` });

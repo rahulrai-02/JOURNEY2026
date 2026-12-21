@@ -57,7 +57,7 @@
   stroke-linejoin: round;
   opacity: 0.95;
   filter: url(#star-glow);
-  animation: connectorSignal 2.6s linear infinite;
+  animation: connectorSignal 3.6s linear infinite;
 }
 
 .connector-dot {
@@ -114,32 +114,35 @@
   box-shadow: 0 0 0 3px var(--pill-color, #2F80ED), 0 10px 22px rgba(28, 32, 38, 0.16);
 }
 
-/* Continuous Collision Shine Across Entire Pill Box */
-.pill-card.has-impact-shine {
-  animation: pillImpactShine 2.6s linear infinite;
-  animation-delay: var(--shine-delay, 0s);
-}
-
+/* Smooth Outer-Line Border Shine Around Entire Pill Box */
 .pill-card.has-impact-shine::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    110deg,
-    transparent 15%,
-    rgba(255, 255, 255, 0.72) 50%,
-    transparent 85%
+  inset: -1px;
+  border-radius: 999px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--shine-angle, 0deg),
+    transparent 0deg,
+    transparent 260deg,
+    var(--pill-color, #2F80ED) 310deg,
+    #FFFFFF 338deg,
+    var(--pill-color, #2F80ED) 356deg,
+    transparent 360deg
   );
-  transform: translateX(-120%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
   pointer-events: none;
-  animation: pillSheenSweep 2.6s linear infinite;
+  animation: borderOrbit 5.2s linear infinite;
   animation-delay: var(--shine-delay, 0s);
 }
 
 .connector-dot--impact {
   transform-box: fill-box;
   transform-origin: center;
-  animation: dotImpactBurst 2.6s linear infinite;
+  animation: dotImpactBurst 3.6s linear infinite;
 }
 
 /* Coloured Icon Cap */
