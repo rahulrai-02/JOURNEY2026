@@ -216,8 +216,8 @@ window.JourneyInfographic = (function () {
         const approachY = isTop ? Math.min(startY, portY - 26) : Math.max(startY, portY + 26);
 
         const d = isOuter
-          ? `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${portX.toFixed(1)} ${startY.toFixed(1)} L ${portX.toFixed(1)} ${portY.toFixed(1)}`
-          : `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${approachY.toFixed(1)} L ${portX.toFixed(1)} ${approachY.toFixed(1)} L ${portX.toFixed(1)} ${portY.toFixed(1)}`;
+          ? `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${portX.toFixed(1)} ${startY.toFixed(1)} L ${startX.toFixed(1)} ${startY.toFixed(1)}`
+          : `M ${portX.toFixed(1)} ${portY.toFixed(1)} L ${portX.toFixed(1)} ${approachY.toFixed(1)} L ${midX.toFixed(1)} ${approachY.toFixed(1)} L ${midX.toFixed(1)} ${startY.toFixed(1)} L ${startX.toFixed(1)} ${startY.toFixed(1)}`;
 
         const flowColor = card.style.getPropertyValue("--pill-color") || "#2F80ED";
         const path = createSvgEl("path", {
