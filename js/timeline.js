@@ -153,6 +153,24 @@ window.JourneyInfographic = (function () {
     svgEl.innerHTML = "";
     if (window.innerWidth <= 1060) return;
 
+    // SVG Glow Filter for Shining Star Heads
+    const defs = createSvgEl("defs", {});
+    const filter = createSvgEl("filter", {
+      id: "star-glow",
+      x: "-80%",
+      y: "-80%",
+      width: "260%",
+      height: "260%"
+    });
+    const blur = createSvgEl("feGaussianBlur", { stdDeviation: "3.2", result: "blur" });
+    const merge = createSvgEl("feMerge", {});
+    merge.appendChild(createSvgEl("feMergeNode", { in: "blur" }));
+    merge.appendChild(createSvgEl("feMergeNode", { in: "SourceGraphic" }));
+    filter.appendChild(blur);
+    filter.appendChild(merge);
+    defs.appendChild(filter);
+    svgEl.appendChild(defs);
+
     const boardRect = boardEl.getBoundingClientRect();
     const hubRect = centerHubEl.getBoundingClientRect();
     const w = boardRect.width;
@@ -213,18 +231,58 @@ window.JourneyInfographic = (function () {
         const dotStart = createSvgEl("circle", { cx: startX.toFixed(1), cy: startY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--flow-color: ${flowColor};` });
         const dotEnd = createSvgEl("circle", { cx: portX.toFixed(1), cy: portY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--flow-color: ${flowColor};` });
 
+        // Shining Star Head riding continuously along the connector path
+        const delaySec = (i * 0.42 + (isLeft ? 0 : 0.21)).toFixed(2);
+        const durSec = "2.6s";
+
+        const starGroup = createSvgEl("g", { class: "connector-star" });
+        const starHalo = createSvgEl("circle", {
+          cx: "0",
+          cy: "0",
+          r: "6.5",
+          fill: flowColor,
+          opacity: "0.75",
+          filter: "url(#star-glow)"
+        });
+        const starCore = createSvgEl("circle", {
+          cx: "0",
+          cy: "0",
+          r: "2.8",
+          fill: "#FFFFFF"
+        });
+        const starSparkle = createSvgEl("path", {
+          d: "M -5.5 0 L 5.5 0 M 0 -5.5 L 0 5.5",
+          stroke: "#FFFFFF",
+          "stroke-width": "1.2",
+          "stroke-linecap": "round",
+          opacity: "0.9"
+        });
+        const motion = createSvgEl("animateMotion", {
+          dur: durSec,
+          begin: `${delaySec}s`,
+          repeatCount: "indefinite",
+          path: d
+        });
+
+        starGroup.appendChild(starHalo);
+        starGroup.appendChild(starCore);
+        starGroup.appendChild(starSparkle);
+        starGroup.appendChild(motion);
+
         svgEl.appendChild(path);
         svgEl.appendChild(flowPath);
         svgEl.appendChild(dotStart);
         svgEl.appendChild(dotEnd);
+        svgEl.appendChild(starGroup);
 
         const len = Math.max(40, Math.round(flowPath.getTotalLength()));
-        const seg = 34;
+        const seg = 52;
         const gap = len + seg;
         flowPath.style.setProperty("--flow-len", `${gap}`);
         flowPath.style.strokeDasharray = `${seg} ${gap}`;
         flowPath.style.strokeDashoffset = `${seg}`;
-        flowPath.style.animationDelay = `${(i * 0.45 + (isLeft ? 0 : 0.22)).toFixed(2)}s`;
+        flowPath.style.animationDuration = durSec;
+        flowPath.style.animationDelay = `${delaySec}s`;
       });
     }
 

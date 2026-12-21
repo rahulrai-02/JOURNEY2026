@@ -49,11 +49,12 @@
 .connector-flow {
   fill: none;
   stroke: var(--flow-color, #2F80ED);
-  stroke-width: 3;
+  stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.92;
-  animation: connectorSignal 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  opacity: 0.9;
+  filter: url(#star-glow);
+  animation: connectorSignal 2.6s linear infinite;
 }
 
 .connector-dot {

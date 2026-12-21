@@ -15,18 +15,18 @@
 
 @keyframes connectorSignal {
   0% {
-    stroke-dashoffset: 34;
-    opacity: 0;
+    stroke-dashoffset: 52;
+    opacity: 0.15;
   }
-  12% {
+  10% {
     opacity: 0.95;
   }
-  85% {
+  88% {
     opacity: 0.95;
   }
   100% {
     stroke-dashoffset: calc(var(--flow-len, 240) * -1);
-    opacity: 0;
+    opacity: 0.15;
   }
 }
 
@@ -57,7 +57,8 @@
     opacity: 1 !important;
     transform: none !important;
   }
-  .connector-flow {
-    opacity: 0 !important;
+  .connector-flow,
+  .connector-star {
+    display: none !important;
   }
 }
