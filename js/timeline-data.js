@@ -103,24 +103,28 @@ window.TIMELINE_DATA = {
     {
       id: "mar-scert-ict-training",
       month: "March",
-      date: "2026",
-      title: "SCERT Portal — ICT & Digital Initiatives Training",
+      date: "March 2026",
+      title: "SCERT Portal — ICT & Digital Initiatives",
       category: "SCERT Punjab",
-      description: "2-day intensive training across all 23 districts of Punjab with 12 batches and 330+ educators trained.",
+      description: "Live Flask & Leaflet.js dashboard tracking 333 teachers trained across 12 batches & 23 districts.",
       icon: "users",
       color: "#F27D16",
-      details: "Conceptualized and executed at NIELIT Ropar in coordination with SCERT Punjab and the Punjab School Education Department. Designed to bridge traditional teaching with Artificial Intelligence, IoT, and Cyber Security through hands-on classroom integration, supported by a custom live analytics dashboard.",
+      details: "Real-time data visualization dashboard built with Python (Flask 3.0.3), Vanilla JS, Leaflet.js GeoJSON, Chart.js, and PapaParse for NIELIT Ropar × SCERT Punjab—tracking 333 educators across 12 training batches and 23 districts of Punjab.",
       links: [
         {
-          label: "SCERT ICT Analytics Dashboard",
-          url: "https://lnkd.in/grjihnU5"
+          label: "SCERT ICT Live Dashboard",
+          url: "https://nielitropar-ict.hf.space/"
+        },
+        {
+          label: "SCERT GitHub Repo",
+          url: "https://github.com/rahulrai-02/Teachers-training-in-ICT-Digital-Initiatives"
         }
       ],
       highlights: [
-        "12 consecutive batches conducted across all 23 districts of Punjab.",
-        "330+ educators trained from Computer Faculty and allied domains.",
-        "Hands-on exposure to Artificial Intelligence, IoT, and Cyber Security.",
-        "Custom live analytics dashboard built for real-time district mapping, demographics, and batch-wise tracking."
+        "333 teachers trained (380 target) across 12 batches and all 23 districts of Punjab.",
+        "Interactive Punjab GeoJSON map (Leaflet.js) with district & batch filtering.",
+        "Gender demographics, top designations, Photo Gallery, and CSV attendance export.",
+        "Built with Flask 3.0.3, Python, Chart.js, PapaParse, and Vanilla JS."
       ],
       breakdown: [
         {
@@ -131,61 +135,126 @@ window.TIMELINE_DATA = {
         },
         {
           label: "REACH",
-          title: "All 23 Districts of Punjab",
-          description: "Educators from Computer Faculty and allied domains.",
+          title: "All 23 Districts · 333 Trained",
+          description: "12 batches across Punjab (380 target, UDISE & designation tracking).",
           icon: "globe"
         },
         {
-          label: "SCALE",
-          title: "12 Batches · 330+ Trained",
-          description: "Executed seamlessly across 12 consecutive batches.",
-          icon: "users"
-        },
-        {
-          label: "CURRICULUM",
-          title: "AI, IoT & Cyber Security",
-          description: "Bridging traditional teaching with emerging technologies.",
-          icon: "book"
+          label: "PUNJAB MAP",
+          title: "Leaflet.js GeoJSON Map",
+          description: "Interactive geographical distribution with district & batch filters.",
+          icon: "layers"
         },
         {
           label: "ANALYTICS",
-          title: "Live Tracking Dashboard",
-          description: "Real-time district mapping, demographics & batch analytics.",
-          icon: "chart",
-          url: "https://lnkd.in/grjihnU5"
+          title: "Chart.js & Demographics",
+          description: "Live counts, gender demographics & designation analytics.",
+          icon: "chart"
         },
         {
-          label: "APPROACH",
-          title: "Hands-On Classroom Focus",
-          description: "Contextual applications for immediate classroom use.",
+          label: "TECH STACK",
+          title: "Flask 3.0.3 & PapaParse",
+          description: "Python backend transforming raw CSV attendance into live views.",
           icon: "code"
         },
         {
-          label: "LEADERSHIP",
-          title: "Institutional Guidance",
-          description: "Sh. Deepak Wasan, Ms. Anita Budhiraja & Yunes Khokhar.",
-          icon: "award"
+          label: "GALLERY & CSV",
+          title: "Photo Gallery & Data Export",
+          description: "Batch-wise session photos and one-click CSV attendance export.",
+          icon: "book"
         },
         {
-          label: "TEAM WBL",
-          title: "Coordinated Execution",
-          description: "Delivered with SCERT Punjab and participating schools.",
-          icon: "layers"
+          label: "LIVE PORTAL",
+          title: "SCERT ICT Live Dashboard",
+          description: "Hosted live on Hugging Face Spaces (nielitropar-ict.hf.space).",
+          icon: "award",
+          url: "https://nielitropar-ict.hf.space/"
+        },
+        {
+          label: "SOURCE CODE",
+          title: "GitHub Repository",
+          description: "rahulrai-02/Teachers-training-in-ICT-Digital-Initiatives.",
+          icon: "palette",
+          url: "https://github.com/rahulrai-02/Teachers-training-in-ICT-Digital-Initiatives"
         }
       ]
     },
     {
-      id: "apr-aiml-students-portal",
-      month: "April",
-      date: "2026 · Next Add-On",
-      title: "AIML Students Portal",
-      category: "AI & ML",
-      description: "Dedicated AI & Machine Learning students portal — details and live link to be added next.",
+      id: "may-indiaai-dashboard",
+      month: "May",
+      date: "May 2026",
+      title: "IndiaAI & AIML Students Portal",
+      category: "IndiaAI / AIML",
+      description: "Full candidate & admin training portal with attendance, curriculum, assignment & practical hubs.",
       icon: "code",
       color: "#E03E73",
-      details: "Placeholder for the AIML Students Portal. Share the post text and live portal link when ready to populate its 8-node breakdown.",
+      details: "Interactive training and student portal built for IndiaAI / AIML cohorts (rahulrai-02.github.io-indiaaidasboard-), featuring dual Candidate & Admin dashboards, assignment and practical hubs, attendance tracking, curriculum, multi-language support, and XSS security.",
+      links: [
+        {
+          label: "IndiaAI Live Portal",
+          url: "https://rahulrai-02.github.io/rahulrai-02.github.io-indiaaidasboard-/"
+        },
+        {
+          label: "IndiaAI GitHub Repo",
+          url: "https://github.com/rahulrai-02/rahulrai-02.github.io-indiaaidasboard-"
+        }
+      ],
       highlights: [
-        "Pending details: Portal link, student reach, and key modules."
+        "Candidate & Admin login flows with dedicated dashboards and profile views.",
+        "Assignment Hub, Practical Hub, Attendance tracking, and Training Curriculum.",
+        "Built-in multi-language support (lang-support.js), gallery, and XSS security."
+      ],
+      breakdown: [
+        {
+          label: "CANDIDATES",
+          title: "Candidate Dashboard & Login",
+          description: "Student login, personal dashboard, and profile management.",
+          icon: "users"
+        },
+        {
+          label: "ADMIN",
+          title: "Admin Control Dashboard",
+          description: "Dedicated admin login and cohort management interface.",
+          icon: "compass"
+        },
+        {
+          label: "ASSIGNMENTS",
+          title: "Assignment & Practical Hubs",
+          description: "Candidate and admin hubs for assignments and practicals.",
+          icon: "layers"
+        },
+        {
+          label: "CURRICULUM",
+          title: "Training Curriculum & Attendance",
+          description: "Structured curriculum view paired with attendance tracking.",
+          icon: "book"
+        },
+        {
+          label: "SECURITY & I18N",
+          title: "Lang Support & XSS Security",
+          description: "Multi-language support (lang-support.js) and xss-security.js.",
+          icon: "code"
+        },
+        {
+          label: "MEDIA",
+          title: "Gallery & About Pages",
+          description: "Training photo gallery, about-us, and contact-us pages.",
+          icon: "palette"
+        },
+        {
+          label: "LIVE PORTAL",
+          title: "IndiaAI Live Portal",
+          description: "Published live on GitHub Pages.",
+          icon: "globe",
+          url: "https://rahulrai-02.github.io/rahulrai-02.github.io-indiaaidasboard-/"
+        },
+        {
+          label: "SOURCE CODE",
+          title: "GitHub Repository",
+          description: "rahulrai-02/rahulrai-02.github.io-indiaaidasboard-.",
+          icon: "award",
+          url: "https://github.com/rahulrai-02/rahulrai-02.github.io-indiaaidasboard-"
+        }
       ]
     },
     {
@@ -241,16 +310,81 @@ window.TIMELINE_DATA = {
       ]
     },
     {
-      id: "dec-chronicle",
+      id: "dec-journey-2026",
       month: "December",
       date: "December 2026",
-      title: "Sample: 2026 Year in Review",
-      description: "Brought together twelve months of work into this clean vertical chronicle.",
+      title: "2026 — The Journey Portal (JOURNEY2026)",
+      category: "Showcase",
+      description: "Interactive 8-node infographic connecting all 2026 projects, dashboards, and outcomes.",
       icon: "award",
-      color: "#3B7A57",
-      details: "Placeholder summary for December closing milestone. Ready for your real 2026 story.",
+      color: "#0067B8",
+      details: "Built with pure HTML5, CSS3, Vanilla JavaScript, and SVG (zero dependencies)—featuring synchronized shooting-star connectors, outer-border collision shines, single-project 8-node drill-downs, and a unified Dashboards & Links bar.",
+      links: [
+        {
+          label: "JOURNEY2026 Live",
+          url: "https://rahulrai-02.github.io/JOURNEY2026/"
+        },
+        {
+          label: "JOURNEY2026 Repo",
+          url: "https://github.com/rahulrai-02/JOURNEY2026"
+        }
+      ],
       highlights: [
-        "Sample note: Compiled annual milestones and reflections."
+        "Pure HTML5, CSS3, Vanilla JS & SVG with zero external dependencies.",
+        "8-node infographic with synchronized shooting-star connectors & drill-downs.",
+        "Centralized editable timeline-data.js driving all views and live links."
+      ],
+      breakdown: [
+        {
+          label: "ARCHITECTURE",
+          title: "Zero-Dependency Static App",
+          description: "Pure HTML5, CSS3, Vanilla JS, and SVG—works offline or on GitHub Pages.",
+          icon: "code"
+        },
+        {
+          label: "DATA MODEL",
+          title: "Central timeline-data.js",
+          description: "Single editable JS file powering both Year View and Project Views.",
+          icon: "layers"
+        },
+        {
+          label: "MOTION",
+          title: "Shooting-Star SVG Connectors",
+          description: "Synchronized 3.6s outward star motion with outer-border collision shine.",
+          icon: "compass"
+        },
+        {
+          label: "INTERACTION",
+          title: "Single-Project Drill-Down",
+          description: "Clicking any project transforms the 8-node board to show only its details.",
+          icon: "chart"
+        },
+        {
+          label: "HUB",
+          title: "Unified Dashboards & Links",
+          description: "Connects all 2026 live portals and GitHub repos in one place.",
+          icon: "globe"
+        },
+        {
+          label: "RESPONSIVE",
+          title: "Desktop, Tablet & Mobile",
+          description: "Adapts cleanly across 1440px, 900px, and 375px viewports.",
+          icon: "users"
+        },
+        {
+          label: "LIVE SITE",
+          title: "JOURNEY2026 Live",
+          description: "Published via GitHub Pages (rahulrai-02.github.io/JOURNEY2026).",
+          icon: "award",
+          url: "https://rahulrai-02.github.io/JOURNEY2026/"
+        },
+        {
+          label: "SOURCE CODE",
+          title: "GitHub Repository",
+          description: "rahulrai-02/JOURNEY2026 on GitHub.",
+          icon: "book",
+          url: "https://github.com/rahulrai-02/JOURNEY2026"
+        }
       ]
     }
   ]
