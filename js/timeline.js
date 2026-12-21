@@ -219,8 +219,13 @@ window.JourneyInfographic = (function () {
           ? `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${portX.toFixed(1)} ${startY.toFixed(1)} L ${portX.toFixed(1)} ${portY.toFixed(1)}`
           : `M ${startX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${startY.toFixed(1)} L ${midX.toFixed(1)} ${approachY.toFixed(1)} L ${portX.toFixed(1)} ${approachY.toFixed(1)} L ${portX.toFixed(1)} ${portY.toFixed(1)}`;
 
-        const path = createSvgEl("path", { d, class: "connector-path", "data-id": card.dataset.id });
         const flowColor = card.style.getPropertyValue("--pill-color") || "#2F80ED";
+        const path = createSvgEl("path", {
+          d,
+          class: "connector-path",
+          "data-id": card.dataset.id,
+          style: `--line-color: ${flowColor};`
+        });
         const flowPath = createSvgEl("path", {
           d,
           class: "connector-flow",
@@ -228,8 +233,8 @@ window.JourneyInfographic = (function () {
           style: `--flow-color: ${flowColor};`
         });
 
-        const dotStart = createSvgEl("circle", { cx: startX.toFixed(1), cy: startY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--flow-color: ${flowColor};` });
-        const dotEnd = createSvgEl("circle", { cx: portX.toFixed(1), cy: portY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--flow-color: ${flowColor};` });
+        const dotStart = createSvgEl("circle", { cx: startX.toFixed(1), cy: startY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--line-color: ${flowColor};` });
+        const dotEnd = createSvgEl("circle", { cx: portX.toFixed(1), cy: portY.toFixed(1), r: "4.5", class: "connector-dot", "data-id": card.dataset.id, style: `--line-color: ${flowColor};` });
 
         // Shining Star Head riding continuously along the connector path
         const delaySec = (i * 0.42 + (isLeft ? 0 : 0.21)).toFixed(2);

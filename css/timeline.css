@@ -29,21 +29,24 @@
 
 .connector-path {
   fill: none;
-  stroke: #A6ACB4;
+  stroke: var(--line-color, #A6ACB4);
   stroke-width: 2.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 200ms ease, stroke-width 200ms ease;
+  opacity: 0.72;
+  transition: stroke 200ms ease, stroke-width 200ms ease, opacity 200ms ease;
 }
 
 .connector-path.is-hovered {
-  stroke: var(--active-color, #5B616A);
+  stroke: var(--line-color, #5B616A);
   stroke-width: 2.8;
+  opacity: 1;
 }
 
 .connector-path.is-active {
-  stroke: var(--active-color, #2F80ED);
+  stroke: var(--line-color, #2F80ED);
   stroke-width: 3.2;
+  opacity: 1;
 }
 
 .connector-flow {
@@ -52,19 +55,19 @@
   stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  opacity: 0.9;
+  opacity: 0.95;
   filter: url(#star-glow);
   animation: connectorSignal 2.6s linear infinite;
 }
 
 .connector-dot {
-  fill: #A6ACB4;
+  fill: var(--line-color, #A6ACB4);
   transition: fill 200ms ease, r 200ms ease;
 }
 
 .connector-dot.is-hovered,
 .connector-dot.is-active {
-  fill: var(--active-color, #2F80ED);
+  fill: var(--line-color, #2F80ED);
 }
 
 /* Left & Right Pill Columns */
