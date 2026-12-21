@@ -114,6 +114,34 @@
   box-shadow: 0 0 0 3px var(--pill-color, #2F80ED), 0 10px 22px rgba(28, 32, 38, 0.16);
 }
 
+/* Continuous Collision Shine Across Entire Pill Box */
+.pill-card.has-impact-shine {
+  animation: pillImpactShine 2.6s linear infinite;
+  animation-delay: var(--shine-delay, 0s);
+}
+
+.pill-card.has-impact-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 15%,
+    rgba(255, 255, 255, 0.72) 50%,
+    transparent 85%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+  animation: pillSheenSweep 2.6s linear infinite;
+  animation-delay: var(--shine-delay, 0s);
+}
+
+.connector-dot--impact {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dotImpactBurst 2.6s linear infinite;
+}
+
 /* Coloured Icon Cap */
 .pill-cap {
   width: 78px;
