@@ -36,21 +36,30 @@
   inherits: false;
 }
 
-@keyframes borderOrbit {
+@keyframes borderOrbitLeft {
   from {
-    --shine-angle: 0deg;
+    --shine-angle: 112deg;
   }
   to {
-    --shine-angle: 360deg;
+    --shine-angle: 472deg;
+  }
+}
+
+@keyframes borderOrbitRight {
+  from {
+    --shine-angle: 292deg;
+  }
+  to {
+    --shine-angle: 652deg;
   }
 }
 
 @keyframes dotImpactBurst {
-  0%, 86%, 100% {
-    transform: scale(1);
+  0%, 100% {
+    transform: scale(1.65);
   }
-  93% {
-    transform: scale(1.6);
+  12%, 88% {
+    transform: scale(1);
   }
 }
 

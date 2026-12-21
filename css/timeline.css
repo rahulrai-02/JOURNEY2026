@@ -135,8 +135,12 @@
   mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   mask-composite: exclude;
   pointer-events: none;
-  animation: borderOrbit 5.2s linear infinite;
+  animation: borderOrbitLeft 3.6s linear infinite;
   animation-delay: var(--shine-delay, 0s);
+}
+
+.pill-card--right.has-impact-shine::after {
+  animation-name: borderOrbitRight;
 }
 
 .connector-dot--impact {
