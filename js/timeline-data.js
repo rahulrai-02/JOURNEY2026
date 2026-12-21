@@ -263,16 +263,81 @@ window.TIMELINE_DATA = {
       ]
     },
     {
-      id: "may-programme",
-      month: "May",
-      date: "May 2026",
-      title: "Sample: Spring Builder Programme",
-      description: "Guided a multi-week cohort from early prototypes to working project demonstrations.",
-      icon: "book",
-      color: "#2C7A7B",
-      details: "Placeholder summary for May programme activities. Replace with actual cohort or initiative details.",
+      id: "dec-punjab-iti-portal",
+      month: "December",
+      date: "December 2026",
+      title: "Punjab ITI Student Registration & Classification Portal",
+      category: "Punjab ITIs",
+      description: "23-district ITI student portal with 2D Cross-Tab Matrix, Punjab map, A4 PDF slips & CSV export.",
+      icon: "layers",
+      color: "#66459B",
+      details: "Official portal for collecting student details across Punjab ITIs (all 23 districts) with instant multi-dimensional classification, 2D Cross-Tab Matrix, interactive Punjab GeoJSON map, A4 PDF slips, Excel/CSV export, and full Admin control (Python/SQLite + Google Sheets/Pages).",
+      links: [
+        {
+          label: "Punjab ITI Live Portal",
+          url: "https://ravneetkour.github.io/punjab-iti-portal/"
+        },
+        {
+          label: "Punjab ITI GitHub",
+          url: "https://github.com/ravneetkour/punjab-iti-portal"
+        }
+      ],
       highlights: [
-        "Sample note: Weekly review sessions and milestone check-ins."
+        "Covers all 23 districts of Punjab with interactive GeoJSON map.",
+        "Multi-dimensional classification, 2D Cross-Tab Matrix, A4 PDF slips & Excel/CSV export.",
+        "Supports Python + SQLite (Render) and GitHub Pages + Google Apps Script."
+      ],
+      breakdown: [
+        {
+          label: "COVERAGE",
+          title: "All 23 Districts of Punjab",
+          description: "Student registration & classification across Punjab ITIs.",
+          icon: "globe"
+        },
+        {
+          label: "ANALYTICS",
+          title: "2D Cross-Tab Matrix",
+          description: "Instant multi-dimensional student classification.",
+          icon: "chart"
+        },
+        {
+          label: "GEOJSON MAP",
+          title: "23-District Punjab Map",
+          description: "Interactive district visualization (punjab_districts.geojson).",
+          icon: "compass"
+        },
+        {
+          label: "EXPORTS",
+          title: "A4 PDF Slips & Excel/CSV",
+          description: "Printable A4 registration slips and spreadsheet exports.",
+          icon: "book"
+        },
+        {
+          label: "BACKEND",
+          title: "Python/SQLite & Cloud Sync",
+          description: "server.py (Render) and google_apps_script.gs cloud backend.",
+          icon: "code"
+        },
+        {
+          label: "ADMIN",
+          title: "Admin Control Panel",
+          description: "Protected admin settings and centralized submission management.",
+          icon: "users"
+        },
+        {
+          label: "LIVE PORTAL",
+          title: "Punjab ITI Live Portal",
+          description: "Published live on GitHub Pages (ravneetkour.github.io).",
+          icon: "award",
+          url: "https://ravneetkour.github.io/punjab-iti-portal/"
+        },
+        {
+          label: "SOURCE CODE",
+          title: "GitHub Repository",
+          description: "ravneetkour/punjab-iti-portal on GitHub.",
+          icon: "layers",
+          url: "https://github.com/ravneetkour/punjab-iti-portal"
+        }
       ]
     },
     {
