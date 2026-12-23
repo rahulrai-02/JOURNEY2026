@@ -45,8 +45,9 @@
 
 .connector-path.is-active {
   stroke: var(--line-color, #2F80ED);
-  stroke-width: 3.2;
+  stroke-width: 3.6;
   opacity: 1;
+  filter: url(#star-glow);
 }
 
 .connector-flow {
@@ -58,6 +59,11 @@
   opacity: 0.95;
   filter: url(#star-glow);
   animation: connectorSignal 3.6s linear infinite;
+}
+
+.connector-flow.is-active {
+  stroke-width: 4.2;
+  animation-duration: 1.8s;
 }
 
 .connector-dot {
@@ -111,7 +117,12 @@
 }
 
 .pill-card.is-selected {
-  box-shadow: 0 0 0 3px var(--pill-color, #2F80ED), 0 10px 22px rgba(28, 32, 38, 0.16);
+  box-shadow: 0 0 0 3px var(--pill-color, #2F80ED), 0 0 22px var(--pill-color, #2F80ED), 0 10px 22px rgba(28, 32, 38, 0.16);
+}
+
+.pill-card.is-selected.has-impact-shine::after {
+  padding: 3.5px;
+  animation-duration: 1.8s;
 }
 
 /* Smooth Outer-Line Border Shine Around Entire Pill Box */

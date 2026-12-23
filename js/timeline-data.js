@@ -1,28 +1,14 @@
 /**
  * ============================================================================
- * 2026 — THE JOURNEY | Central Timeline Data
+ * 2026 — THE JOURNEY | Central Editable Data (All 8 Real 2026 Projects)
  * ============================================================================
- *
- * Edit this file to update the timeline.
- * - Add, edit, remove, or reorder items in `TIMELINE_DATA.milestones`.
- * - Multiple milestones in the same month are supported automatically.
- * - Available icons: "compass", "code", "layers", "users", "sparkles",
- *   "globe", "book", "award", "palette", "chart"
- * - Muted palette:
- *   Blue:   "#3B6E9C"
- *   Teal:   "#2C7A7B"
- *   Orange: "#C06C3B"
- *   Green:  "#3B7A57"
- *   Purple: "#6B5B95"
- *
- * NOTE: The entries below are sample placeholders. Replace them with your
- * actual 2026 projects and milestones.
  */
 
 window.TIMELINE_DATA = {
   meta: {
-    title: "2026 — THE JOURNEY",
-    subtitle: "Our Year in Projects & Achievements."
+    year: "2026.",
+    headline: "A YEAR OF IDEAS, PROJECTS & PROGRESS.",
+    period: "January \u2014 December 2026"
   },
 
   milestones: [
@@ -50,7 +36,7 @@ window.TIMELINE_DATA = {
         "3 consecutive batches across 3 weeks at NIELIT Ropar.",
         "79 faculty members trained from 19 colleges across 14+ districts.",
         "Participants included Lecturers, Senior Lecturers, HODs, and System Analysts.",
-        "Live analytics dashboard built for district-wise, college-wise, and batch-wise tracking."
+        "Dockerized Flask 3.x & Python 3.11 analytical dashboard on Hugging Face Spaces."
       ],
       breakdown: [
         {
@@ -263,6 +249,235 @@ window.TIMELINE_DATA = {
       ]
     },
     {
+      id: "may-education-hub",
+      month: "May",
+      date: "May 2026",
+      title: "Education Hub — Flask Web Platform",
+      category: "Web App",
+      description: "Full-stack Python Flask & SQLAlchemy educational web platform with modular templates.",
+      icon: "book",
+      color: "#66459B",
+      details: "Built education_Hub in May 2026 using Python Flask, SQLAlchemy models (models.py), instance database storage, and structured HTML templates & static assets.",
+      links: [
+        {
+          label: "Education Hub GitHub",
+          url: "https://github.com/rahulrai-02/education_Hub"
+        }
+      ],
+      highlights: [
+        "Python Flask backend (app.py) with structured SQLAlchemy models.",
+        "Instance-backed local database and modular Jinja templates.",
+        "Clean static asset pipeline and dependency manifest (requirements.txt)."
+      ],
+      breakdown: [
+        {
+          label: "BACKEND",
+          title: "Python Flask (app.py)",
+          description: "Modular route handlers and server-side rendering.",
+          icon: "code"
+        },
+        {
+          label: "DATA LAYER",
+          title: "SQLAlchemy Models",
+          description: "Structured relational entities in models.py.",
+          icon: "layers"
+        },
+        {
+          label: "STORAGE",
+          title: "Instance Database",
+          description: "Dedicated instance folder for persistent app data.",
+          icon: "chart"
+        },
+        {
+          label: "TEMPLATES",
+          title: "Jinja2 HTML Views",
+          description: "Reusable template layouts for educational pages.",
+          icon: "book"
+        },
+        {
+          label: "ASSETS",
+          title: "Static CSS & JS",
+          description: "Organized static stylesheets and client scripts.",
+          icon: "palette"
+        },
+        {
+          label: "PACKAGING",
+          title: "Requirements Manifest",
+          description: "Reproducible Python dependencies in requirements.txt.",
+          icon: "compass"
+        },
+        {
+          label: "TIMELINE",
+          title: "Built May 2026",
+          description: "Developed alongside May 2026 educational initiatives.",
+          icon: "users"
+        },
+        {
+          label: "SOURCE CODE",
+          title: "GitHub Repository",
+          description: "rahulrai-02/education_Hub on GitHub.",
+          icon: "award",
+          url: "https://github.com/rahulrai-02/education_Hub"
+        }
+      ]
+    },
+    {
+      id: "jul-developer-portfolio",
+      month: "July",
+      date: "May — July 2026",
+      title: "Developer Portfolio & Credentials",
+      category: "Portfolio",
+      description: "Personal web portfolio featuring interactive UI, resume, and verified internship certificates.",
+      icon: "palette",
+      color: "#95C11F",
+      details: "Published rahulrai-02-Portfolio on GitHub Pages—bringing together interactive frontend styling, downloadable resume (Rahul_Resume.pdf), and 2025–2026 participation, project completion, and internship credentials.",
+      links: [
+        {
+          label: "Portfolio Live Site",
+          url: "https://rahulrai-02.github.io/rahulrai-02-Portfolio/"
+        },
+        {
+          label: "Portfolio GitHub",
+          url: "https://github.com/rahulrai-02/rahulrai-02-Portfolio"
+        }
+      ],
+      highlights: [
+        "Live GitHub Pages site built with HTML5, CSS3, and JavaScript.",
+        "Includes Rahul_Resume.pdf and extracted resume metadata.",
+        "Showcases verified participation, project completion, and internship PDFs."
+      ],
+      breakdown: [
+        {
+          label: "FRONTEND",
+          title: "HTML5, CSS3 & JavaScript",
+          description: "Clean responsive portfolio (index.html, style.css, script.js).",
+          icon: "code"
+        },
+        {
+          label: "RESUME",
+          title: "Downloadable Resume",
+          description: "Direct access to Rahul_Resume.pdf and structured text.",
+          icon: "book"
+        },
+        {
+          label: "CREDENTIALS",
+          title: "Internship Certificate",
+          description: "Verified March 2025 internship completion record.",
+          icon: "award"
+        },
+        {
+          label: "PROJECTS",
+          title: "Project Completion PDF",
+          description: "Verified February 2025 project completion documentation.",
+          icon: "layers"
+        },
+        {
+          label: "EVENTS",
+          title: "Participation Record",
+          description: "Documented technical participation certificates.",
+          icon: "users"
+        },
+        {
+          label: "MEDIA",
+          title: "Curated Visual Assets",
+          description: "Organized local assets folder for fast loading.",
+          icon: "palette"
+        },
+        {
+          label: "LIVE SITE",
+          title: "Portfolio Live Site",
+          description: "Hosted on GitHub Pages (rahulrai-02.github.io).",
+          icon: "globe",
+          url: "https://rahulrai-02.github.io/rahulrai-02-Portfolio/"
+        },
+        {
+          label: "SOURCE CODE",
+          title: "GitHub Repository",
+          description: "rahulrai-02/rahulrai-02-Portfolio on GitHub.",
+          icon: "compass",
+          url: "https://github.com/rahulrai-02/rahulrai-02-Portfolio"
+        }
+      ]
+    },
+    {
+      id: "dec-github-portfolio",
+      month: "December",
+      date: "December 2026",
+      title: "GitHub.io Portfolio Edition",
+      category: "Portfolio",
+      description: "Streamlined single-page GitHub Pages portfolio deployed in December 2026.",
+      icon: "globe",
+      color: "#45B3A9",
+      details: "Lightweight single-file HTML portfolio (rahulrai-02.github.io-portfolio) deployed via GitHub Pages in December 2026 for fast, zero-dependency sharing.",
+      links: [
+        {
+          label: "GitHub.io Portfolio Live",
+          url: "https://rahulrai-02.github.io/rahulrai-02.github.io-portfolio/"
+        },
+        {
+          label: "GitHub.io Portfolio Repo",
+          url: "https://github.com/rahulrai-02/rahulrai-02.github.io-portfolio"
+        }
+      ],
+      highlights: [
+        "Minimal single-page index.html deployment on GitHub Pages.",
+        "Instant load time with zero external build steps.",
+        "Created and published live on December 7, 2026."
+      ],
+      breakdown: [
+        {
+          label: "FORMAT",
+          title: "Single-File Architecture",
+          description: "Self-contained index.html for instant browser rendering.",
+          icon: "code"
+        },
+        {
+          label: "HOSTING",
+          title: "GitHub Pages Hosting",
+          description: "Automated static publishing from the main branch.",
+          icon: "globe"
+        },
+        {
+          label: "SPEED",
+          title: "Zero Build Dependencies",
+          description: "No bundlers or runtime frameworks required.",
+          icon: "chart"
+        },
+        {
+          label: "DATE",
+          title: "December 7, 2026",
+          description: "Year-end refresh of personal web presence.",
+          icon: "compass"
+        },
+        {
+          label: "ACCESS",
+          title: "Public Shareable URL",
+          description: "Clean GitHub.io URL for quick profile sharing.",
+          icon: "users"
+        },
+        {
+          label: "DESIGN",
+          title: "Minimal Web Layout",
+          description: "Focused presentation of key links and profile.",
+          icon: "palette"
+        },
+        {
+          label: "LIVE SITE",
+          title: "GitHub.io Portfolio Live",
+          description: "Published live on GitHub Pages.",
+          icon: "award",
+          url: "https://rahulrai-02.github.io/rahulrai-02.github.io-portfolio/"
+        },
+        {
+          label: "SOURCE CODE",
+          title: "GitHub Repository",
+          description: "rahulrai-02/rahulrai-02.github.io-portfolio.",
+          icon: "book",
+          url: "https://github.com/rahulrai-02/rahulrai-02.github.io-portfolio"
+        }
+      ]
+    },
+    {
       id: "dec-punjab-iti-portal",
       month: "December",
       date: "December 2026",
@@ -270,7 +485,7 @@ window.TIMELINE_DATA = {
       category: "Punjab ITIs",
       description: "23-district ITI student portal with 2D Cross-Tab Matrix, Punjab map, A4 PDF slips & CSV export.",
       icon: "layers",
-      color: "#66459B",
+      color: "#0095D9",
       details: "Official portal for collecting student details across Punjab ITIs (all 23 districts) with instant multi-dimensional classification, 2D Cross-Tab Matrix, interactive Punjab GeoJSON map, A4 PDF slips, Excel/CSV export, and full Admin control (Python/SQLite + Google Sheets/Pages).",
       links: [
         {
@@ -338,45 +553,6 @@ window.TIMELINE_DATA = {
           icon: "layers",
           url: "https://github.com/ravneetkour/punjab-iti-portal"
         }
-      ]
-    },
-    {
-      id: "jul-research",
-      month: "July",
-      date: "July 2026",
-      title: "Sample: Mid-Year Exploration",
-      description: "Reviewed first-half learnings and prototyped new interactive storytelling formats.",
-      icon: "chart",
-      color: "#6B5B95",
-      details: "Placeholder summary for July research and mid-year reflection.",
-      highlights: [
-        "Sample note: Evaluated prototypes and refined second-half roadmap."
-      ]
-    },
-    {
-      id: "sep-system",
-      month: "September",
-      date: "September 2026",
-      title: "Sample: Editorial Design System",
-      description: "Unified typography, colour tokens, and reusable components across all web projects.",
-      icon: "palette",
-      color: "#3B6E9C",
-      details: "Placeholder summary for September design system work.",
-      highlights: [
-        "Sample note: Documented shared visual standards."
-      ]
-    },
-    {
-      id: "oct-exhibition",
-      month: "October",
-      date: "October 2026",
-      title: "Sample: Autumn Showcase",
-      description: "Presented key 2026 experiments and digital tools in a curated interactive showcase.",
-      icon: "globe",
-      color: "#C06C3B",
-      details: "Placeholder summary for October showcase milestone.",
-      highlights: [
-        "Sample note: Shared live demonstrations and project takeaways."
       ]
     },
     {

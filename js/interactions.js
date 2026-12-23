@@ -234,7 +234,7 @@ window.JourneyInteractions = (function () {
     els.boardEl.querySelectorAll(".pill-card").forEach((c) => {
       c.classList.toggle("is-selected", c.dataset.id === subItem.id);
     });
-    els.connectorsSvg.querySelectorAll(".connector-path, .connector-dot").forEach((el) => {
+    els.connectorsSvg.querySelectorAll(".connector-path, .connector-flow, .connector-dot").forEach((el) => {
       const isMatch = el.dataset.id === subItem.id;
       el.classList.toggle("is-active", isMatch);
       if (isMatch) el.style.setProperty("--active-color", subColor);
