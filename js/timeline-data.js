@@ -487,7 +487,8 @@ window.TIMELINE_DATA = {
           "label": "GEOJSON MAP",
           "title": "23-District Punjab Map",
           "description": "Interactive district visualization (punjab_districts.geojson).",
-          "icon": "compass"
+          "icon": "compass",
+          "logo": "assets/images/logos/dec-punjab-iti-portal-sub-2-1798112797792.png"
         },
         {
           "label": "EXPORTS",
