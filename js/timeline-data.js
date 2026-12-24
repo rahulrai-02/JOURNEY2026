@@ -90,7 +90,7 @@ window.TIMELINE_DATA = {
       "id": "mar-scert-ict-training",
       "month": "March",
       "date": "March 2026",
-      "title": "SCERT Portal — ICT & Digital Initiatives",
+      "title": " ICT & Digital Initiatives - SCERT Portal",
       "category": "SCERT Punjab",
       "description": "Empowering Punjab's Educators for the Digital Future — 333 teachers, 23 districts, 12 batches.",
       "icon": "users",
@@ -158,7 +158,8 @@ window.TIMELINE_DATA = {
           "description": "Joint capacity-building initiative across Punjab.",
           "icon": "award"
         }
-      ]
+      ],
+      "logo": "assets/images/logos/mar-scert-ict-training-1798110844874.png"
     },
     {
       "id": "may-indiaai-dashboard",
@@ -166,13 +167,13 @@ window.TIMELINE_DATA = {
       "date": "May 2026",
       "title": "IndiaAI & AIML Students Portal",
       "category": "IndiaAI / AIML",
-      "description": "Full candidate & admin training portal with attendance, curriculum, assignment & practical hubs.",
+      "description": "",
       "icon": "code",
       "color": "#E03E73",
-      "details": "Interactive training and student portal built for IndiaAI / AIML cohorts (rahulrai-02.github.io-indiaaidasboard-), featuring dual Candidate & Admin dashboards, assignment and practical hubs, attendance tracking, curriculum, multi-language support, and XSS security.",
+      "details": "",
       "links": [
         {
-          "label": "IndiaAI Live Portal",
+          "label": "India AI Live Portal",
           "url": "https://rahulrai-02.github.io/rahulrai-02.github.io-indiaaidasboard-/"
         }
       ],
@@ -231,13 +232,14 @@ window.TIMELINE_DATA = {
           "description": "End-to-end student & admin workflow for IndiaAI cohorts.",
           "icon": "award"
         }
-      ]
+      ],
+      "logo": "assets/images/logos/may-indiaai-dashboard-1798111729841.png"
     },
     {
       "id": "may-education-hub",
       "month": "May",
       "date": "May 2026",
-      "title": "Education Hub — Flask Web Platform",
+      "title": "Mission Raftaar ",
       "category": "Web App",
       "description": "Full-stack Python Flask & SQLAlchemy educational web platform with modular templates.",
       "icon": "book",
@@ -298,7 +300,8 @@ window.TIMELINE_DATA = {
           "description": "Structured Flask & SQLAlchemy learning hub architecture.",
           "icon": "award"
         }
-      ]
+      ],
+      "logo": "assets/images/logos/may-education-hub-1798112086137.png"
     },
     {
       "id": "jul-developer-portfolio",
