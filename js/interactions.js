@@ -156,10 +156,50 @@ window.JourneyInteractions = (function () {
       colRightEl: els.colRightEl,
       onSelect: function (item, index, color) {
         showProjectView(item, index, color);
+      },
+      onHover: function (item, index, color) {
+        previewProjectInHub(item, color);
+      },
+      onHoverEnd: function () {
+        restoreDefaultHub();
       }
     });
 
     redrawBoard();
+  }
+
+  function previewProjectInHub(item, color) {
+    if (state.mode !== "year") return;
+    const titleEl = els.hubDefault.querySelector(".hub-title");
+    const descEl = els.hubDefault.querySelector(".hub-desc");
+    if (titleEl) {
+      titleEl.textContent = "";
+      const badge = document.createElement("span");
+      badge.className = "hub-detail-badge";
+      badge.style.cssText = `color:${color}; display:block; margin-bottom:4px;`;
+      badge.textContent = item.date || item.month || "";
+      const heading = document.createElement("span");
+      heading.className = "hub-detail-title";
+      heading.style.cssText = "display:block; font-size:1.05rem;";
+      heading.textContent = item.title || "";
+      titleEl.appendChild(badge);
+      titleEl.appendChild(heading);
+    }
+    if (descEl) {
+      descEl.textContent = item.description || "";
+    }
+  }
+
+  function restoreDefaultHub() {
+    if (state.mode !== "year") return;
+    const titleEl = els.hubDefault.querySelector(".hub-title");
+    const descEl = els.hubDefault.querySelector(".hub-desc");
+    if (titleEl) {
+      titleEl.innerHTML = `<span class="hub-title-strong">2026</span> <span class="hub-title-light">JOURNEY</span>`;
+    }
+    if (descEl) {
+      descEl.textContent = "January \u2014 December 2026. Click any milestone node (01\u201308) to inspect full project details and outcomes.";
+    }
   }
 
   function getProjectItems(project) {

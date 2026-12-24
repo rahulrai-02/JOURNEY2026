@@ -49,7 +49,7 @@ window.JourneyInfographic = (function () {
   }
 
   function renderPills(options) {
-    const { items, colLeftEl, colRightEl, onSelect } = options;
+    const { items, colLeftEl, colRightEl, onSelect, onHover, onHoverEnd } = options;
     colLeftEl.innerHTML = "";
     colRightEl.innerHTML = "";
 
@@ -137,23 +137,27 @@ window.JourneyInfographic = (function () {
 
       card.addEventListener("mouseenter", () => {
         const board = card.closest("#infographic-board");
-        if (!board) return;
-        board.querySelectorAll(".connector-path, .connector-dot").forEach((el) => {
-          if (el.dataset.id === card.dataset.id) {
-            el.classList.add("is-hovered");
-            el.style.setProperty("--active-color", pillColor);
-          }
-        });
+        if (board) {
+          board.querySelectorAll(".connector-path, .connector-dot").forEach((el) => {
+            if (el.dataset.id === card.dataset.id) {
+              el.classList.add("is-hovered");
+              el.style.setProperty("--active-color", pillColor);
+            }
+          });
+        }
+        if (typeof onHover === "function") onHover(item, index, pillColor);
       });
 
       card.addEventListener("mouseleave", () => {
         const board = card.closest("#infographic-board");
-        if (!board) return;
-        board.querySelectorAll(".connector-path, .connector-dot").forEach((el) => {
-          if (el.dataset.id === card.dataset.id) {
-            el.classList.remove("is-hovered");
-          }
-        });
+        if (board) {
+          board.querySelectorAll(".connector-path, .connector-dot").forEach((el) => {
+            if (el.dataset.id === card.dataset.id) {
+              el.classList.remove("is-hovered");
+            }
+          });
+        }
+        if (typeof onHoverEnd === "function") onHoverEnd();
       });
 
       if (isLeft) {
