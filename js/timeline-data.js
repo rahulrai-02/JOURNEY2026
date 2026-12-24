@@ -26,10 +26,6 @@ window.TIMELINE_DATA = {
         {
           label: "DTE Polytechnic Live Dashboard",
           url: "https://nielitropar-dte.hf.space/"
-        },
-        {
-          label: "DTE Dashboard GitHub",
-          url: "https://github.com/lovnishverma/dte_dashboard"
         }
       ],
       highlights: [
@@ -77,11 +73,10 @@ window.TIMELINE_DATA = {
           url: "https://nielitropar-dte.hf.space/"
         },
         {
-          label: "SOURCE CODE",
-          title: "DTE Dashboard GitHub",
-          description: "lovnishverma/dte_dashboard (MIT Licensed).",
-          icon: "award",
-          url: "https://github.com/lovnishverma/dte_dashboard"
+          label: "ARCHITECTURE",
+          title: "Flask 3.x & Docker Stack",
+          description: "Python 3.11 analytical backend packaged for Hugging Face.",
+          icon: "award"
         },
         {
           label: "TEAM WBL",
@@ -105,10 +100,6 @@ window.TIMELINE_DATA = {
         {
           label: "SCERT ICT Live Dashboard",
           url: "https://nielitropar-ict.hf.space/"
-        },
-        {
-          label: "SCERT GitHub Repo",
-          url: "https://github.com/rahulrai-02/Teachers-training-in-ICT-Digital-Initiatives"
         }
       ],
       highlights: [
@@ -162,11 +153,10 @@ window.TIMELINE_DATA = {
           url: "https://nielitropar-ict.hf.space/"
         },
         {
-          label: "SOURCE CODE",
-          title: "GitHub Repository",
-          description: "rahulrai-02/Teachers-training-in-ICT-Digital-Initiatives.",
-          icon: "palette",
-          url: "https://github.com/rahulrai-02/Teachers-training-in-ICT-Digital-Initiatives"
+          label: "LEADERSHIP",
+          title: "NIELIT Ropar × SCERT",
+          description: "Built for Punjab School Education capacity building.",
+          icon: "palette"
         }
       ]
     },
@@ -184,10 +174,6 @@ window.TIMELINE_DATA = {
         {
           label: "IndiaAI Live Portal",
           url: "https://rahulrai-02.github.io/rahulrai-02.github.io-indiaaidasboard-/"
-        },
-        {
-          label: "IndiaAI GitHub Repo",
-          url: "https://github.com/rahulrai-02/rahulrai-02.github.io-indiaaidasboard-"
         }
       ],
       highlights: [
@@ -240,11 +226,10 @@ window.TIMELINE_DATA = {
           url: "https://rahulrai-02.github.io/rahulrai-02.github.io-indiaaidasboard-/"
         },
         {
-          label: "SOURCE CODE",
-          title: "GitHub Repository",
-          description: "rahulrai-02/rahulrai-02.github.io-indiaaidasboard-.",
-          icon: "award",
-          url: "https://github.com/rahulrai-02/rahulrai-02.github.io-indiaaidasboard-"
+          label: "PORTAL SCOPE",
+          title: "Cohort Management",
+          description: "End-to-end student & admin workflow for IndiaAI cohorts.",
+          icon: "award"
         }
       ]
     },
@@ -258,12 +243,7 @@ window.TIMELINE_DATA = {
       icon: "book",
       color: "#66459B",
       details: "Built education_Hub in May 2026 using Python Flask, SQLAlchemy models (models.py), instance database storage, and structured HTML templates & static assets.",
-      links: [
-        {
-          label: "Education Hub GitHub",
-          url: "https://github.com/rahulrai-02/education_Hub"
-        }
-      ],
+      links: [],
       highlights: [
         "Python Flask backend (app.py) with structured SQLAlchemy models.",
         "Instance-backed local database and modular Jinja templates.",
@@ -313,11 +293,10 @@ window.TIMELINE_DATA = {
           icon: "users"
         },
         {
-          label: "SOURCE CODE",
-          title: "GitHub Repository",
-          description: "rahulrai-02/education_Hub on GitHub.",
-          icon: "award",
-          url: "https://github.com/rahulrai-02/education_Hub"
+          label: "STATUS",
+          title: "Academic Web Platform",
+          description: "Structured Flask & SQLAlchemy learning hub architecture.",
+          icon: "award"
         }
       ]
     },
@@ -335,10 +314,6 @@ window.TIMELINE_DATA = {
         {
           label: "Portfolio Live Site",
           url: "https://rahulrai-02.github.io/rahulrai-02-Portfolio/"
-        },
-        {
-          label: "Portfolio GitHub",
-          url: "https://github.com/rahulrai-02/rahulrai-02-Portfolio"
         }
       ],
       highlights: [
@@ -391,11 +366,10 @@ window.TIMELINE_DATA = {
           url: "https://rahulrai-02.github.io/rahulrai-02-Portfolio/"
         },
         {
-          label: "SOURCE CODE",
-          title: "GitHub Repository",
-          description: "rahulrai-02/rahulrai-02-Portfolio on GitHub.",
-          icon: "compass",
-          url: "https://github.com/rahulrai-02/rahulrai-02-Portfolio"
+          label: "HIGHLIGHT",
+          title: "Verified Credentials",
+          description: "Unified showcase of resume, internships, and projects.",
+          icon: "compass"
         }
       ]
     },
@@ -413,10 +387,6 @@ window.TIMELINE_DATA = {
         {
           label: "GitHub.io Portfolio Live",
           url: "https://rahulrai-02.github.io/rahulrai-02.github.io-portfolio/"
-        },
-        {
-          label: "GitHub.io Portfolio Repo",
-          url: "https://github.com/rahulrai-02/rahulrai-02.github.io-portfolio"
         }
       ],
       highlights: [
@@ -469,11 +439,10 @@ window.TIMELINE_DATA = {
           url: "https://rahulrai-02.github.io/rahulrai-02.github.io-portfolio/"
         },
         {
-          label: "SOURCE CODE",
-          title: "GitHub Repository",
-          description: "rahulrai-02/rahulrai-02.github.io-portfolio.",
-          icon: "book",
-          url: "https://github.com/rahulrai-02/rahulrai-02.github.io-portfolio"
+          label: "DEPLOYMENT",
+          title: "Static Web Publishing",
+          description: "Fast, zero-dependency live portfolio page.",
+          icon: "book"
         }
       ]
     },
@@ -491,10 +460,6 @@ window.TIMELINE_DATA = {
         {
           label: "Punjab ITI Live Portal",
           url: "https://ravneetkour.github.io/punjab-iti-portal/"
-        },
-        {
-          label: "Punjab ITI GitHub",
-          url: "https://github.com/ravneetkour/punjab-iti-portal"
         }
       ],
       highlights: [
@@ -547,11 +512,10 @@ window.TIMELINE_DATA = {
           url: "https://ravneetkour.github.io/punjab-iti-portal/"
         },
         {
-          label: "SOURCE CODE",
-          title: "GitHub Repository",
-          description: "ravneetkour/punjab-iti-portal on GitHub.",
-          icon: "layers",
-          url: "https://github.com/ravneetkour/punjab-iti-portal"
+          label: "IMPACT",
+          title: "Statewide ITI Portal",
+          description: "Centralized student registration & district analytics.",
+          icon: "layers"
         }
       ]
     },
@@ -569,10 +533,6 @@ window.TIMELINE_DATA = {
         {
           label: "JOURNEY2026 Live",
           url: "https://rahulrai-02.github.io/JOURNEY2026/"
-        },
-        {
-          label: "JOURNEY2026 Repo",
-          url: "https://github.com/rahulrai-02/JOURNEY2026"
         }
       ],
       highlights: [
@@ -625,11 +585,10 @@ window.TIMELINE_DATA = {
           url: "https://rahulrai-02.github.io/JOURNEY2026/"
         },
         {
-          label: "SOURCE CODE",
-          title: "GitHub Repository",
-          description: "rahulrai-02/JOURNEY2026 on GitHub.",
-          icon: "book",
-          url: "https://github.com/rahulrai-02/JOURNEY2026"
+          label: "EXPERIENCE",
+          title: "2026 Annual Chronicle",
+          description: "Curated interactive year-in-review of 2026 milestones.",
+          icon: "book"
         }
       ]
     }
