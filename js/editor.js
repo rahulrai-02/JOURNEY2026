@@ -87,6 +87,24 @@ window.JourneyEditor = (function () {
       });
     }
 
+    const hubEl = document.getElementById("center-hub");
+    if (hubEl) {
+      hubEl.addEventListener("click", (e) => {
+        if (!document.body.classList.contains("is-edit-mode")) return;
+        if (e.target.closest("a, button")) return;
+        const viewState = window.JourneyInteractions && window.JourneyInteractions.getState
+          ? window.JourneyInteractions.getState()
+          : { mode: "year", activeProject: null };
+        if (viewState.mode === "project" && viewState.activeProject) {
+          const pIdx = state.data.milestones.findIndex((m) => m.id === viewState.activeProject.id);
+          state.selectedKey = String(pIdx >= 0 ? pIdx : 0);
+        } else {
+          state.selectedKey = "meta";
+        }
+        openEditor();
+      });
+    }
+
     els.closeBtn.addEventListener("click", closeEditor);
     els.backdrop.addEventListener("click", closeEditor);
     els.targetSelect.addEventListener("change", () => {

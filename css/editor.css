@@ -41,6 +41,11 @@ body.is-edit-mode .pill-card {
   outline: 1.5px dashed rgba(47, 128, 237, 0.45);
 }
 
+body.is-edit-mode .center-hub {
+  cursor: pointer;
+  box-shadow: 0 0 0 2px rgba(47, 128, 237, 0.35);
+}
+
 body.is-edit-mode .pill-cap {
   position: relative;
   cursor: copy;

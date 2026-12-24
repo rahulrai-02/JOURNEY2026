@@ -295,15 +295,16 @@
 .center-hub {
   position: relative;
   width: 100%;
-  max-width: 390px;
+  max-width: 400px;
   min-height: 230px;
-  padding: 28px 34px;
+  padding: 28px 32px;
   border: 4.5px solid #9FA4AC;
-  border-radius: 999px;
+  border-radius: 44px;
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;
   justify-content: center;
+  gap: 6px;
 }
 
 .hub-title {
@@ -398,7 +399,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 4px;
+  margin-top: 8px;
 }
 
 .hub-link-btn {
