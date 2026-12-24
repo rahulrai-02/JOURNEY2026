@@ -5,12 +5,15 @@ endpoints to save edits directly to js/timeline-data.js and push to GitHub.
 """
 
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import base64
 import json
 import os
+import re
 import subprocess
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_FILE = os.path.join(ROOT_DIR, "js", "timeline-data.js")
+LOGOS_DIR = os.path.join(ROOT_DIR, "assets", "images", "logos")
 
 
 class JourneyDevHandler(SimpleHTTPRequestHandler):
@@ -62,13 +65,32 @@ class JourneyDevHandler(SimpleHTTPRequestHandler):
                 self._send_json(500, {"ok": False, "error": str(exc)})
             return
 
+        if self.path == "/api/upload-logo":
+            try:
+                payload = json.loads(raw.decode("utf-8"))
+                filename = os.path.basename(payload.get("filename") or "logo.png")
+                safe_name = re.sub(r"[^a-zA-Z0-9._-]", "-", filename)
+                data_url = payload.get("dataUrl") or ""
+                if "," not in data_url:
+                    self._send_json(400, {"ok": False, "error": "Invalid image data"})
+                    return
+                b64 = data_url.split(",", 1)[1]
+                os.makedirs(LOGOS_DIR, exist_ok=True)
+                out_path = os.path.join(LOGOS_DIR, safe_name)
+                with open(out_path, "wb") as f:
+                    f.write(base64.b64decode(b64))
+                self._send_json(200, {"ok": True, "path": f"assets/images/logos/{safe_name}"})
+            except Exception as exc:
+                self._send_json(500, {"ok": False, "error": str(exc)})
+            return
+
         if self.path == "/api/push":
             try:
-                subprocess.run(["git", "add", "js/timeline-data.js"], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
-                status = subprocess.run(["git", "status", "--porcelain", "js/timeline-data.js"], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
+                subprocess.run(["git", "add", "js/timeline-data.js", "assets/images/logos"], cwd=ROOT_DIR, check=False, capture_output=True, text=True)
+                status = subprocess.run(["git", "status", "--porcelain", "js/timeline-data.js", "assets/images/logos"], cwd=ROOT_DIR, check=True, capture_output=True, text=True)
                 if status.stdout.strip():
                     subprocess.run(
-                        ["git", "commit", "-m", "Update 2026 journey data via local editor"],
+                        ["git", "commit", "-m", "Update 2026 journey data and logos via local editor"],
                         cwd=ROOT_DIR,
                         check=True,
                         capture_output=True,

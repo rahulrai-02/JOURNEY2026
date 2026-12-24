@@ -73,7 +73,15 @@ window.JourneyInfographic = (function () {
       const cap = document.createElement("span");
       cap.className = "pill-cap";
       cap.setAttribute("aria-hidden", "true");
-      cap.innerHTML = ICONS[item.icon] || ICONS.compass;
+      if (item.logo) {
+        const logoImg = document.createElement("img");
+        logoImg.className = "pill-logo";
+        logoImg.src = item.logo;
+        logoImg.alt = "";
+        cap.appendChild(logoImg);
+      } else {
+        cap.innerHTML = ICONS[item.icon] || ICONS.compass;
+      }
 
       const inner = document.createElement("div");
       inner.className = "pill-inner";

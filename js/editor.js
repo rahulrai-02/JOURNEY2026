@@ -243,9 +243,62 @@ window.JourneyEditor = (function () {
     colorIn.value = item.color || "#2F80ED";
     colorIn.addEventListener("input", () => { item.color = colorIn.value; notifyLiveUpdate(); });
 
-    row2.appendChild(createField("Icon", iconSel));
+    row2.appendChild(createField("Icon (if no logo)", iconSel));
     row2.appendChild(createField("Accent Color", colorIn));
     els.formBody.appendChild(row2);
+
+    // Logo / Image Upload (replaces icon and auto-centers in cap)
+    const logoRow = document.createElement("div");
+    logoRow.className = "editor-grid-2";
+
+    const logoFileIn = document.createElement("input");
+    logoFileIn.type = "file";
+    logoFileIn.accept = "image/*";
+    logoFileIn.addEventListener("change", async () => {
+      const file = logoFileIn.files && logoFileIn.files[0];
+      if (!file) return;
+      setStatus("Processing logo...", false);
+      try {
+        const resizedDataUrl = await resizeLogoImage(file, 160);
+        if (state.localApi) {
+          const safeFile = `${item.id || "logo"}-${Date.now()}.png`;
+          const res = await fetch("/api/upload-logo", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ filename: safeFile, dataUrl: resizedDataUrl })
+          });
+          const json = await res.json();
+          if (res.ok && json.ok) {
+            item.logo = json.path;
+            setStatus("Logo uploaded & centered!", false);
+            notifyLiveUpdate();
+            return;
+          }
+        }
+        item.logo = resizedDataUrl;
+        setStatus("Logo updated in browser!", false);
+        notifyLiveUpdate();
+      } catch (err) {
+        setStatus("Could not load image.", true);
+      }
+    });
+
+    const clearLogoBtn = document.createElement("button");
+    clearLogoBtn.type = "button";
+    clearLogoBtn.className = "editor-btn editor-btn--ghost";
+    clearLogoBtn.textContent = item.logo ? "Remove Uploaded Logo" : "Using Default Icon";
+    clearLogoBtn.disabled = !item.logo;
+    clearLogoBtn.addEventListener("click", () => {
+      delete item.logo;
+      clearLogoBtn.textContent = "Using Default Icon";
+      clearLogoBtn.disabled = true;
+      notifyLiveUpdate();
+      setStatus("Reverted to default icon.", false);
+    });
+
+    logoRow.appendChild(createField("Upload Logo / Image", logoFileIn));
+    logoRow.appendChild(createField("Logo Status", clearLogoBtn));
+    els.formBody.appendChild(logoRow);
 
     const descIn = document.createElement("textarea");
     descIn.value = item.description || "";
@@ -337,6 +390,30 @@ window.JourneyEditor = (function () {
       box.appendChild(createField("Node Link (Optional)", subUrlIn));
 
       els.formBody.appendChild(box);
+    });
+  }
+
+  function resizeLogoImage(file, maxSize) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+          const w = Math.max(1, Math.round(img.width * scale));
+          const h = Math.max(1, Math.round(img.height * scale));
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/png"));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
     });
   }
 

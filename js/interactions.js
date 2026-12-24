@@ -170,6 +170,7 @@ window.JourneyInteractions = (function () {
         title: b.title,
         description: b.description || "",
         icon: b.icon || project.icon,
+        logo: b.logo || "",
         url: b.url || ""
       }));
     }

@@ -160,10 +160,11 @@
   animation: dotImpactBurst 3.6s linear infinite;
 }
 
-/* Coloured Icon Cap */
+/* Coloured Icon / Logo Cap */
 .pill-cap {
   width: 78px;
   flex-shrink: 0;
+  padding: 10px;
   background-color: var(--pill-color, #EAB308);
   color: #FFFFFF;
   display: flex;
@@ -174,6 +175,19 @@
 .pill-cap svg {
   width: 30px;
   height: 30px;
+}
+
+.pill-logo {
+  width: 48px;
+  height: 48px;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.94);
+  padding: 4px;
+  display: block;
 }
 
 /* Left pills (01-04): Cap on Left, Number on Right */
