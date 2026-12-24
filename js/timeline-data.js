@@ -165,7 +165,7 @@ window.TIMELINE_DATA = {
       "id": "may-indiaai-dashboard",
       "month": "May",
       "date": "May 2026",
-      "title": "IndiaAI & AIML Students Portal",
+      "title": "India AI -Students Portal",
       "category": "IndiaAI / AIML",
       "description": "",
       "icon": "code",
