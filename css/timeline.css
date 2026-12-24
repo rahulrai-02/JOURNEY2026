@@ -379,9 +379,21 @@
 .hub-detail-desc {
   margin: 0 0 8px;
   font-size: 0.76rem;
-  line-height: 1.45;
+  line-height: 1.5;
   color: var(--muted);
   white-space: pre-line;
+}
+
+.num-highlight {
+  display: inline-block;
+  padding: 0 5px;
+  margin: 0 1px;
+  border-radius: 4px;
+  font-weight: 800;
+  color: var(--hub-accent, #2F80ED);
+  background-color: color-mix(in srgb, var(--hub-accent, #2F80ED) 13%, transparent);
+  border-bottom: 1.5px solid var(--hub-accent, #2F80ED);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--hub-accent, #2F80ED) 20%, transparent);
 }
 
 .hub-detail-list {

@@ -168,8 +168,30 @@ window.JourneyInteractions = (function () {
     redrawBoard();
   }
 
+  function renderHighlightedText(container, text) {
+    container.textContent = "";
+    if (!text) return;
+    const regex = /(\b(?:two-day|three-day|five-day|\d+-day|\d+\+?)\b)/gi;
+    let lastIdx = 0;
+    let match;
+    while ((match = regex.exec(text)) !== null) {
+      if (match.index > lastIdx) {
+        container.appendChild(document.createTextNode(text.slice(lastIdx, match.index)));
+      }
+      const span = document.createElement("span");
+      span.className = "num-highlight";
+      span.textContent = match[0];
+      container.appendChild(span);
+      lastIdx = regex.lastIndex;
+    }
+    if (lastIdx < text.length) {
+      container.appendChild(document.createTextNode(text.slice(lastIdx)));
+    }
+  }
+
   function previewProjectInHub(item, color) {
     if (state.mode !== "year") return;
+    els.centerHub.style.setProperty("--hub-accent", color || "#2F80ED");
     const titleEl = els.hubDefault.querySelector(".hub-title");
     const descEl = els.hubDefault.querySelector(".hub-desc");
     if (titleEl) {
@@ -186,7 +208,7 @@ window.JourneyInteractions = (function () {
       titleEl.appendChild(heading);
     }
     if (descEl) {
-      descEl.textContent = item.description || "";
+      renderHighlightedText(descEl, item.description || "");
     }
   }
 
@@ -247,12 +269,13 @@ window.JourneyInteractions = (function () {
     }
 
     // Center hub becomes dedicated to this single project
+    els.centerHub.style.setProperty("--hub-accent", color);
     els.hubDefault.hidden = true;
     els.hubDetail.hidden = false;
     els.hubDate.textContent = project.date || project.month;
     els.hubDate.style.color = color;
     els.hubDetailTitle.textContent = project.title;
-    els.hubDetailDesc.textContent = project.details || project.description;
+    renderHighlightedText(els.hubDetailDesc, project.details || project.description);
     els.hubDetailList.innerHTML = "";
     renderHubLinks(project.links || []);
 
@@ -280,7 +303,7 @@ window.JourneyInteractions = (function () {
       if (isMatch) el.style.setProperty("--active-color", subColor);
     });
 
-    els.hubDetailDesc.textContent = `${subItem.title}: ${subItem.description}`;
+    renderHighlightedText(els.hubDetailDesc, `${subItem.title}: ${subItem.description}`);
     if (subItem.label) {
       els.hubDate.textContent = `${state.activeProject.date || state.activeProject.month} \u00B7 ${subItem.label}`;
     }
