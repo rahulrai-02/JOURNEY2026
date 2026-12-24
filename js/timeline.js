@@ -120,7 +120,18 @@ window.JourneyInfographic = (function () {
       card.appendChild(cap);
       card.appendChild(inner);
 
+      cap.addEventListener("click", (e) => {
+        if (document.body.classList.contains("is-edit-mode") && window.JourneyEditor && window.JourneyEditor.quickUploadForElement) {
+          e.stopPropagation();
+          window.JourneyEditor.quickUploadForElement(item, index);
+        }
+      });
+
       card.addEventListener("click", () => {
+        if (document.body.classList.contains("is-edit-mode") && window.JourneyEditor && window.JourneyEditor.openForElement) {
+          window.JourneyEditor.openForElement(item, index);
+          return;
+        }
         if (typeof onSelect === "function") onSelect(item, index, pillColor);
       });
 

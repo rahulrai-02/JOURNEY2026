@@ -68,7 +68,25 @@ window.JourneyEditor = (function () {
 
     if (!els.openBtn || !els.modal) return;
 
-    els.openBtn.addEventListener("click", openEditor);
+    els.openBtn.addEventListener("click", () => {
+      const isOn = document.body.classList.toggle("is-edit-mode");
+      els.openBtn.classList.toggle("is-on", isOn);
+      els.openBtn.textContent = isOn ? "Edit: ON" : "Edit";
+      if (isOn) {
+        setStatus("Click any card, header, or cap icon to edit.", false);
+      }
+    });
+
+    const headerEl = document.querySelector(".infographic-header");
+    if (headerEl) {
+      headerEl.addEventListener("click", (e) => {
+        if (!document.body.classList.contains("is-edit-mode")) return;
+        if (e.target.closest("a, button")) return;
+        state.selectedKey = "meta";
+        openEditor();
+      });
+    }
+
     els.closeBtn.addEventListener("click", closeEditor);
     els.backdrop.addEventListener("click", closeEditor);
     els.targetSelect.addEventListener("change", () => {
@@ -389,6 +407,37 @@ window.JourneyEditor = (function () {
       });
       box.appendChild(createField("Node Link (Optional)", subUrlIn));
 
+      const subLogoRow = document.createElement("div");
+      subLogoRow.className = "editor-grid-2";
+
+      const subFileIn = document.createElement("input");
+      subFileIn.type = "file";
+      subFileIn.accept = "image/*";
+      subFileIn.addEventListener("change", async () => {
+        const file = subFileIn.files && subFileIn.files[0];
+        if (!file) return;
+        await applyLogoToTarget(sub, `${item.id}-sub-${sIdx}`, file);
+        subClearBtn.textContent = "Remove Logo";
+        subClearBtn.disabled = false;
+      });
+
+      const subClearBtn = document.createElement("button");
+      subClearBtn.type = "button";
+      subClearBtn.className = "editor-btn editor-btn--ghost";
+      subClearBtn.textContent = sub.logo ? "Remove Logo" : "Using Icon";
+      subClearBtn.disabled = !sub.logo;
+      subClearBtn.addEventListener("click", () => {
+        delete sub.logo;
+        subClearBtn.textContent = "Using Icon";
+        subClearBtn.disabled = true;
+        notifyLiveUpdate();
+      });
+
+      subLogoRow.appendChild(createField("Node Logo / Image", subFileIn));
+      subLogoRow.appendChild(createField("Logo Status", subClearBtn));
+      box.appendChild(subLogoRow);
+
+      box.dataset.subIndex = String(sIdx);
       els.formBody.appendChild(box);
     });
   }
@@ -535,8 +584,80 @@ window.JourneyEditor = (function () {
     setStatus("Reset to saved js/timeline-data.js.", false);
   }
 
+  async function applyLogoToTarget(targetObj, prefix, file) {
+    setStatus("Processing logo...", false);
+    try {
+      const resizedDataUrl = await resizeLogoImage(file, 160);
+      if (state.localApi) {
+        const safeFile = `${prefix}-${Date.now()}.png`;
+        const res = await fetch("/api/upload-logo", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ filename: safeFile, dataUrl: resizedDataUrl })
+        });
+        const json = await res.json();
+        if (res.ok && json.ok) {
+          targetObj.logo = json.path;
+          setStatus("Logo uploaded & centered!", false);
+          notifyLiveUpdate();
+          return;
+        }
+      }
+      targetObj.logo = resizedDataUrl;
+      setStatus("Logo updated in browser!", false);
+      notifyLiveUpdate();
+    } catch (err) {
+      setStatus("Could not load image.", true);
+    }
+  }
+
+  function resolveTarget(item, index) {
+    const viewState = window.JourneyInteractions && window.JourneyInteractions.getState
+      ? window.JourneyInteractions.getState()
+      : { mode: "year", activeProject: null };
+
+    if (viewState.mode === "project" && viewState.activeProject) {
+      const pIdx = state.data.milestones.findIndex((m) => m.id === viewState.activeProject.id);
+      const proj = state.data.milestones[pIdx >= 0 ? pIdx : 0];
+      if (!Array.isArray(proj.breakdown)) proj.breakdown = [];
+      return { projectIndex: pIdx >= 0 ? pIdx : 0, subIndex: index, targetObj: proj.breakdown[index] || proj };
+    }
+
+    const pIdx = state.data.milestones.findIndex((m) => m.id === item.id);
+    const resolvedIdx = pIdx >= 0 ? pIdx : index;
+    return { projectIndex: resolvedIdx, subIndex: null, targetObj: state.data.milestones[resolvedIdx] };
+  }
+
+  function openForElement(item, index) {
+    const resolved = resolveTarget(item, index);
+    state.selectedKey = String(resolved.projectIndex);
+    openEditor();
+    if (resolved.subIndex !== null) {
+      const subBox = els.formBody.querySelector(`.editor-subnode[data-sub-index="${resolved.subIndex}"]`);
+      if (subBox) subBox.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function quickUploadForElement(item, index) {
+    const resolved = resolveTarget(item, index);
+    const picker = document.createElement("input");
+    picker.type = "file";
+    picker.accept = "image/*";
+    picker.addEventListener("change", async () => {
+      const file = picker.files && picker.files[0];
+      if (!file || !resolved.targetObj) return;
+      const prefix = resolved.subIndex !== null
+        ? `${state.data.milestones[resolved.projectIndex].id}-sub-${resolved.subIndex}`
+        : state.data.milestones[resolved.projectIndex].id;
+      await applyLogoToTarget(resolved.targetObj, prefix, file);
+    });
+    picker.click();
+  }
+
   return {
     loadInitialData,
-    init
+    init,
+    openForElement,
+    quickUploadForElement
   };
 })();

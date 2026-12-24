@@ -19,10 +19,46 @@
   transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.edit-toggle-btn:hover {
+.edit-toggle-btn:hover,
+.edit-toggle-btn.is-on {
   background-color: #2B3036;
   border-color: #2B3036;
   color: #FFFFFF;
+}
+
+/* Direct Click-to-Edit Visual Cues when Edit Mode is ON */
+body.is-edit-mode .infographic-header {
+  cursor: pointer;
+  outline: 1.5px dashed transparent;
+  transition: outline-color 150ms ease;
+}
+
+body.is-edit-mode .infographic-header:hover {
+  outline-color: #2F80ED;
+}
+
+body.is-edit-mode .pill-card {
+  outline: 1.5px dashed rgba(47, 128, 237, 0.45);
+}
+
+body.is-edit-mode .pill-cap {
+  position: relative;
+  cursor: copy;
+}
+
+body.is-edit-mode .pill-cap::after {
+  content: "IMG";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: rgba(28, 32, 38, 0.78);
+  color: #FFFFFF;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
 }
 
 .editor-modal[hidden] {

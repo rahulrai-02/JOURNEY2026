@@ -288,9 +288,17 @@ window.JourneyInteractions = (function () {
     showYearView();
   }
 
+  function getState() {
+    return {
+      mode: state.mode,
+      activeProject: state.activeProject
+    };
+  }
+
   return {
     init,
     refreshData,
-    redrawBoard
+    redrawBoard,
+    getState
   };
 })();
