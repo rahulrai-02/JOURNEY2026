@@ -378,9 +378,10 @@
 
 .hub-detail-desc {
   margin: 0 0 8px;
-  font-size: 0.78rem;
-  line-height: 1.42;
+  font-size: 0.76rem;
+  line-height: 1.45;
   color: var(--muted);
+  white-space: pre-line;
 }
 
 .hub-detail-list {
