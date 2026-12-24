@@ -295,11 +295,11 @@
 .center-hub {
   position: relative;
   width: 100%;
-  max-width: 400px;
-  min-height: 230px;
-  padding: 28px 32px;
+  max-width: 440px;
+  min-height: 250px;
+  padding: 36px 56px;
   border: 4.5px solid #9FA4AC;
-  border-radius: 44px;
+  border-radius: 999px;
   background-color: #FFFFFF;
   display: flex;
   flex-direction: column;

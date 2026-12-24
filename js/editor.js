@@ -69,12 +69,14 @@ window.JourneyEditor = (function () {
     if (!els.openBtn || !els.modal) return;
 
     els.openBtn.addEventListener("click", () => {
-      const isOn = document.body.classList.toggle("is-edit-mode");
-      els.openBtn.classList.toggle("is-on", isOn);
-      els.openBtn.textContent = isOn ? "Edit: ON" : "Edit";
-      if (isOn) {
-        setStatus("Click any card, header, or cap icon to edit.", false);
+      const viewState = window.JourneyInteractions && window.JourneyInteractions.getState
+        ? window.JourneyInteractions.getState()
+        : { mode: "year", activeProject: null };
+      if (viewState.mode === "project" && viewState.activeProject) {
+        const pIdx = state.data.milestones.findIndex((m) => m.id === viewState.activeProject.id);
+        state.selectedKey = String(pIdx >= 0 ? pIdx : 0);
       }
+      openEditor();
     });
 
     const headerEl = document.querySelector(".infographic-header");
