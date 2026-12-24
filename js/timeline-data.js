@@ -520,7 +520,8 @@ window.TIMELINE_DATA = {
           "description": "Centralized student registration & district analytics.",
           "icon": "layers"
         }
-      ]
+      ],
+      "logo": "assets/images/logos/dec-punjab-iti-portal-1798112627263.png"
     },
     {
       "id": "dec-journey-2026",
