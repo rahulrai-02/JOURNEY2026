@@ -281,8 +281,15 @@ window.JourneyInteractions = (function () {
     });
   }
 
+  function refreshData(milestones) {
+    state.milestones = milestones || [];
+    buildMonthNav();
+    showYearView();
+  }
+
   return {
     init,
+    refreshData,
     redrawBoard
   };
 })();

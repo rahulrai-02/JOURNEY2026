@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="css/timeline.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/editor.css">
 </head>
 <body>
   <header class="infographic-header">
@@ -67,14 +68,49 @@
     </div>
   </main>
 
-  <!-- Compact Month Navigation -->
+  <!-- Compact Month Navigation + Discreet Edit Trigger -->
   <nav class="month-nav" aria-label="Jump to month">
     <div class="month-nav-list" id="month-nav-list"></div>
+    <button type="button" id="open-editor-btn" class="edit-toggle-btn" aria-label="Edit 2026 Journey content">Edit</button>
   </nav>
+
+  <!-- Full-Detail Content Editor Drawer -->
+  <div id="editor-modal" class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-heading" hidden>
+    <div class="editor-backdrop" id="editor-backdrop"></div>
+    <aside class="editor-drawer" tabindex="-1">
+      <header class="editor-header">
+        <div>
+          <h2 id="editor-heading" class="editor-title">Edit 2026 Journey</h2>
+          <p id="editor-mode-note" class="editor-mode-note">Checking save mode...</p>
+        </div>
+        <button type="button" id="editor-close-btn" class="editor-close-btn" aria-label="Close editor">&times;</button>
+      </header>
+
+      <div class="editor-toolbar">
+        <label for="editor-target-select" class="editor-select-label">Editing:</label>
+        <select id="editor-target-select" class="editor-select"></select>
+        <button type="button" id="editor-add-btn" class="editor-btn editor-btn--ghost">+ Add</button>
+        <button type="button" id="editor-del-btn" class="editor-btn editor-btn--danger">Delete</button>
+      </div>
+
+      <div id="editor-form-body" class="editor-form-body"></div>
+
+      <footer class="editor-footer">
+        <span id="editor-status" class="editor-status" aria-live="polite"></span>
+        <div class="editor-actions">
+          <button type="button" id="editor-reset-btn" class="editor-btn editor-btn--ghost">Reset</button>
+          <button type="button" id="editor-export-btn" class="editor-btn editor-btn--ghost">Download JS</button>
+          <button type="button" id="editor-save-btn" class="editor-btn editor-btn--primary">Save Changes</button>
+          <button type="button" id="editor-push-btn" class="editor-btn editor-btn--accent" hidden>Push to GitHub</button>
+        </div>
+      </footer>
+    </aside>
+  </div>
 
   <script src="js/timeline-data.js"></script>
   <script src="js/timeline.js"></script>
   <script src="js/interactions.js"></script>
+  <script src="js/editor.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>
