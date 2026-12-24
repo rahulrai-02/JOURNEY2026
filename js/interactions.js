@@ -35,7 +35,6 @@ window.JourneyInteractions = (function () {
     state.milestones = config.milestones || [];
     els = config.elements;
 
-    buildQuickLinks();
     buildMonthNav();
     if (els.hubResetBtn) {
       els.hubResetBtn.textContent = "\u2190 Back to 2026";
