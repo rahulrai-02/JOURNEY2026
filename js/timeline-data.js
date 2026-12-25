@@ -84,7 +84,7 @@ window.TIMELINE_DATA = {
           "icon": "book"
         }
       ],
-      "logo": "assets/images/logos/feb-polytechnic-bigdata-1798221751618.png"
+      "logo": "assets/images/logos/feb-polytechnic-bigdata-1798221827900.png"
     },
     {
       "id": "mar-scert-ict-training",
