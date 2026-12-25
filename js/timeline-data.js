@@ -84,7 +84,7 @@ window.TIMELINE_DATA = {
           "icon": "book"
         }
       ],
-      "logo": "assets/images/logos/feb-polytechnic-bigdata-1798097260559.png"
+      "logo": "assets/images/logos/feb-polytechnic-bigdata-1798221751618.png"
     },
     {
       "id": "mar-scert-ict-training",
@@ -380,7 +380,7 @@ window.TIMELINE_DATA = {
       "id": "dec-github-portfolio",
       "month": "December",
       "date": "December 2026",
-      "title": "GitHub.io Portfolio Edition",
+      "title": " DRDO OFFICIAL TRAINING",
       "category": "Portfolio",
       "description": "Streamlined single-page GitHub Pages portfolio deployed in December 2026.",
       "icon": "globe",
@@ -447,7 +447,8 @@ window.TIMELINE_DATA = {
           "description": "Fast, zero-dependency live portfolio page.",
           "icon": "book"
         }
-      ]
+      ],
+      "logo": "assets/images/logos/dec-github-portfolio-1798221800334.png"
     },
     {
       "id": "dec-punjab-iti-portal",
