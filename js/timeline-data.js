@@ -528,7 +528,7 @@ window.TIMELINE_DATA = {
       "id": "dec-journey-2026",
       "month": "December",
       "date": "December 2026",
-      "title": "2026 — The Journey Portal (JOURNEY2026)",
+      "title": "DIET Ropar",
       "category": "Showcase",
       "description": "Interactive 8-node infographic connecting all 2026 projects, dashboards, and outcomes.",
       "icon": "award",
@@ -595,7 +595,8 @@ window.TIMELINE_DATA = {
           "description": "Curated interactive year-in-review of 2026 milestones.",
           "icon": "book"
         }
-      ]
+      ],
+      "logo": "assets/images/logos/dec-journey-2026-1798220883529.png"
     }
   ]
 };
